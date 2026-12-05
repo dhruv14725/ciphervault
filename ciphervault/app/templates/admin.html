@@ -1,0 +1,46 @@
+{% extends "app_base.html" %}
+{% block title %}Administration{% endblock %}
+{% block page %}admin{% endblock %}
+{% block heading %}Administration{% endblock %}
+{% block content %}
+<section class="stats">
+  <div class="stat"><span class="stat-num">{{ users|length }}</span><span class="stat-label">registered users</span></div>
+  <div class="stat"><span class="stat-num">{{ total_files }}</span><span class="stat-label">sealed files</span></div>
+  <div class="stat"><span class="stat-num">{{ total_bytes|filesize }}</span><span class="stat-label">encrypted storage</span></div>
+</section>
+
+<section class="panel">
+  <h2>Users</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Name</th><th>E-mail</th><th>Role</th><th>Files</th><th>Last sign-in</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td>
+        <td>{{ u.file_count }} <span class="muted">({{ u.bytes_used|filesize }})</span></td>
+        <td>{% if u.last_login_at %}<time data-time="{{ u.last_login_at }}">{{ u.last_login_at }}</time>{% else %}<span class="muted">Never</span>{% endif %}</td>
+        <td>{{ 'Active' if u.is_active else 'Disabled' }}</td>
+        <td class="actions">
+          {% if u.id != g.user.id %}
+            <button class="btn btn-quiet btn-sm" data-user-toggle="{{ u.id }}" data-active="{{ u.is_active }}">{{ 'Disable' if u.is_active else 'Enable' }}</button>
+            <button class="btn btn-quiet btn-sm" data-user-role="{{ u.id }}" data-role="{{ u.role }}">{{ 'Make user' if u.role == 'admin' else 'Make admin' }}</button>
+            <button class="btn btn-danger btn-sm" data-user-delete="{{ u.id }}" data-email="{{ u.email }}">Delete</button>
+          {% else %}<span class="muted">You</span>{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody></table></div>
+</section>
+
+<section class="panel">
+  <h2>Recent activity, all users</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>When</th><th>User</th><th>Action</th><th>Detail</th></tr></thead>
+    <tbody>
+    {% for a in recent %}
+      <tr><td><time data-time="{{ a.created_at }}">{{ a.created_at }}</time></td><td>{{ a.email or 'deleted user' }}</td>
+          <td>{{ a.action.replace('_',' ')|capitalize }}</td><td>{{ a.detail }}</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+</section>
+{% endblock %}

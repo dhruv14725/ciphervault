@@ -1,0 +1,47 @@
+{% extends "app_base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page %}dashboard{% endblock %}
+{% block heading %}Welcome back, {{ g.user.name.split(' ')[0] }}{% endblock %}
+{% block content %}
+<section class="stats">
+  <div class="stat"><span class="stat-num">{{ stats.n }}</span><span class="stat-label">files in your vault</span></div>
+  <div class="stat"><span class="stat-num">{{ ops }}</span><span class="stat-label">encrypt and decrypt operations</span></div>
+  <div class="stat">
+    <span class="stat-num">{{ stats.used|filesize }}</span>
+    <span class="stat-label">of {{ quota|filesize }} used</span>
+    <div class="quota" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}"><span data-width="{{ pct }}"></span></div>
+  </div>
+</section>
+
+<div class="quick">
+  <a class="btn btn-primary" href="{{ url_for('pages.encrypt_page') }}">Encrypt a file</a>
+  <a class="btn btn-quiet" href="{{ url_for('pages.decrypt_page') }}">Decrypt a file</a>
+</div>
+
+<div class="two-col">
+  <section class="panel">
+    <div class="panel-head"><h2>Recently sealed</h2><a href="{{ url_for('pages.vault') }}">View vault</a></div>
+    {% if recent %}
+      <ul class="rows">
+        {% for f in recent %}
+        <li><div><strong>{{ f.original_name }}</strong><span class="muted">{{ f.label or 'No label' }}</span></div>
+            <div class="right"><span>{{ f.original_size|filesize }}</span><time data-time="{{ f.created_at }}">{{ f.created_at }}</time></div></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">Nothing here yet. <a href="{{ url_for('pages.encrypt_page') }}">Encrypt your first file</a>.</p>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Latest activity</h2><a href="{{ url_for('pages.activity') }}">All activity</a></div>
+    {% if activity %}
+      <ul class="rows">
+        {% for a in activity %}
+        <li><div><strong>{{ a.action.replace('_', ' ')|capitalize }}</strong><span class="muted">{{ a.detail }}</span></div>
+            <div class="right"><time data-time="{{ a.created_at }}">{{ a.created_at }}</time></div></li>
+        {% endfor %}
+      </ul>
+    {% else %}<p class="empty">No activity yet.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

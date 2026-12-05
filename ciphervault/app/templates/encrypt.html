@@ -1,0 +1,48 @@
+{% extends "app_base.html" %}
+{% block title %}Encrypt{% endblock %}
+{% block page %}encrypt{% endblock %}
+{% block heading %}Encrypt a file{% endblock %}
+{% block content %}
+<div class="two-col wide-left">
+  <section class="panel">
+    <form id="encrypt-form" novalidate>
+      {% set dz_accept = '' %}{% set dz_prompt = 'Drop a file here' %}{% set dz_hint = 'Up to ' ~ max_mb ~ ' MB.' %}
+      {% include "partials/dropzone.html" %}
+
+      {% set pf_id='password' %}{% set pf_name='password' %}{% set pf_label='Encryption password' %}{% set pf_autocomplete='new-password' %}{% set pf_meter=true %}{% set pf_generate=true %}
+      {% include "partials/password_field.html" %}
+
+      <div class="field">
+        <label for="confirm_password">Confirm encryption password</label>
+        <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" required>
+        <p class="field-error" data-error-for="confirm_password" hidden></p>
+      </div>
+      <div class="field">
+        <label for="label">Label <span class="muted">(optional)</span></label>
+        <input type="text" id="label" name="label" maxlength="100" placeholder="e.g. Tax documents 2026">
+      </div>
+
+      <div class="progress" id="progress" hidden><span></span></div>
+      <button class="btn btn-primary" type="submit" id="submit-btn">Encrypt and save to vault</button>
+    </form>
+  </section>
+
+  <aside class="panel side-note">
+    <h2>Before you encrypt</h2>
+    <ul class="plain-list">
+      <li>The password is never stored. If you forget it, the file cannot be recovered by anyone.</li>
+      <li>Use a passphrase of several unrelated words, or press Generate and save the result in a password manager.</li>
+      <li>The original file is not kept. Only the sealed <code>.cvault</code> copy is stored.</li>
+    </ul>
+    <div class="result" id="result" hidden>
+      <h2>Sealed</h2>
+      <p id="result-name"></p>
+      <p class="hash-line"><span class="muted">SHA-256</span> <code id="result-hash"></code></p>
+      <div class="quick">
+        <a class="btn btn-primary btn-sm" id="result-download" href="#">Download .cvault</a>
+        <a class="btn btn-quiet btn-sm" href="{{ url_for('pages.vault') }}">Open vault</a>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

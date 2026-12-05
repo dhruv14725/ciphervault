@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Encrypt and decrypt files{% endblock %}
+{% block page %}landing{% endblock %}
+{% block body %}
+<header class="site-header">
+  <a class="brand" href="{{ url_for('pages.landing') }}">{% include "partials/logo.html" %}<span>CipherVault</span></a>
+  <nav class="site-nav" aria-label="Main">
+    {% if g.user %}
+      <a class="btn btn-primary btn-sm" href="{{ url_for('pages.dashboard') }}">Open dashboard</a>
+    {% else %}
+      <a class="btn btn-quiet btn-sm" href="{{ url_for('auth.login') }}">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('auth.register') }}">Create account</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Lock a file before it leaves your hands.</h1>
+      <p class="lead">CipherVault seals documents with AES-256-GCM and a key derived from your password. Keep the sealed copy in your vault, or send it anywhere. Without the password it is unreadable, and any tampering is detected.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Start encrypting</a>
+        <a class="btn btn-quiet" href="#how">How it works</a>
+      </div>
+    </div>
+    <div class="cipher-card" aria-label="Example of a file being encrypted">
+      <div class="cc-head"><span>report-q3.pdf</span><span class="cc-tag" id="cc-tag">plain</span></div>
+      <pre class="cc-body" id="cc-body" data-lines="Quarterly revenue rose 18%|Acquisition target: Northwind|Board vote on March 14|Salary bands attached below">Quarterly revenue rose 18%
+Acquisition target: Northwind
+Board vote on March 14
+Salary bands attached below</pre>
+      <div class="cc-foot"><span>AES-256-GCM</span><span>scrypt key</span><span>tamper-evident</span></div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <h2>From file to sealed vault item</h2>
+    <ol class="steps">
+      <li><h3>Choose a file</h3><p>Any type up to {{ config.MAX_UPLOAD_MB }} MB. Drag it in or browse.</p></li>
+      <li><h3>Set a password</h3><p>scrypt stretches it into a 256-bit key, using a fresh random salt every time.</p></li>
+      <li><h3>Seal</h3><p>The file is split into chunks. Each chunk is encrypted and authenticated on its own.</p></li>
+      <li><h3>Keep or share</h3><p>Download the <code>.cvault</code> file or keep it in your vault. Decrypt it here whenever you need it.</p></li>
+    </ol>
+  </section>
+
+  <section class="band band-split">
+    <div>
+      <h2>What the account gives you</h2>
+      <ul class="plain-list">
+        <li>A personal vault with search, labels and a SHA-256 integrity check for every sealed file.</li>
+        <li>Decrypt any <code>.cvault</code> file you upload, even one made on another day.</li>
+        <li>An activity log of every encrypt, decrypt, download and sign-in on your account.</li>
+        <li>Administrator tools to manage users and watch usage.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Be clear about the trust model</h3>
+      <p>Encryption happens on the server that hosts CipherVault, so your password and file pass through it while they are processed. They are never stored. Always use the app over HTTPS, and self-host it if the files are highly sensitive.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">CipherVault · Python, Flask and the <code>cryptography</code> library</footer>
+{% endblock %}

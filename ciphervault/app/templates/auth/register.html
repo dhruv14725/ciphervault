@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block page %}auth{% endblock %}
+{% block body %}
+<main class="auth-shell">
+  <a class="brand brand-lg" href="{{ url_for('pages.landing') }}">{% include "partials/logo.html" %}<span>CipherVault</span></a>
+  <section class="auth-card">
+    <h1>Create your account</h1>
+    {% include "partials/flash.html" %}
+    <form method="post" novalidate data-validate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" value="{{ form.name }}" autocomplete="name" minlength="2" maxlength="80" required autofocus>
+      </div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" value="{{ form.email }}" autocomplete="email" required>
+      </div>
+      {% set pf_id='password' %}{% set pf_name='password' %}{% set pf_label='Account password' %}{% set pf_autocomplete='new-password' %}{% set pf_meter=true %}{% set pf_generate=false %}
+      {% include "partials/password_field.html" %}
+      <p class="hint">At least 10 characters, with a letter and a number. This signs you in; each file gets its own encryption password.</p>
+      <div class="field">
+        <label for="confirm_password">Confirm password</label>
+        <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    </form>
+    <p class="auth-alt">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+  </section>
+</main>
+{% endblock %}

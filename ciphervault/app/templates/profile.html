@@ -1,0 +1,34 @@
+{% extends "app_base.html" %}
+{% block title %}Account{% endblock %}
+{% block page %}profile{% endblock %}
+{% block heading %}Your account{% endblock %}
+{% block content %}
+<div class="two-col">
+  <section class="panel">
+    <h2>Profile</h2>
+    <form id="profile-form" novalidate>
+      <div class="field"><label for="name">Name</label>
+        <input type="text" id="name" name="name" value="{{ g.user.name }}" minlength="2" maxlength="80" required>
+        <p class="field-error" data-error-for="name" hidden></p></div>
+      <div class="field"><label for="email-ro">E-mail</label>
+        <input type="email" id="email-ro" value="{{ g.user.email }}" disabled></div>
+      <button class="btn btn-primary" type="submit">Save profile</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Change account password</h2>
+    <form id="password-form" novalidate>
+      <div class="field"><label for="current_password">Current password</label>
+        <input type="password" id="current_password" name="current_password" autocomplete="current-password" required>
+        <p class="field-error" data-error-for="current_password" hidden></p></div>
+      {% set pf_id='new_password' %}{% set pf_name='new_password' %}{% set pf_label='New password' %}{% set pf_autocomplete='new-password' %}{% set pf_meter=true %}{% set pf_generate=false %}
+      {% include "partials/password_field.html" %}
+      <div class="field"><label for="confirm_password">Confirm new password</label>
+        <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" required>
+        <p class="field-error" data-error-for="confirm_password" hidden></p></div>
+      <button class="btn btn-primary" type="submit">Update password</button>
+    </form>
+    <p class="hint">Changing your account password does not change the passwords of files you already encrypted.</p>
+  </section>
+</div>
+{% endblock %}

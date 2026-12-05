@@ -1,0 +1,23 @@
+{% extends "app_base.html" %}
+{% block title %}Decrypt{% endblock %}
+{% block page %}decrypt{% endblock %}
+{% block heading %}Decrypt a file{% endblock %}
+{% block content %}
+<div class="two-col wide-left">
+  <section class="panel">
+    <form id="decrypt-form" novalidate>
+      {% set dz_accept = '.cvault' %}{% set dz_prompt = 'Drop a .cvault file here' %}{% set dz_hint = 'Made by CipherVault. Up to ' ~ max_mb ~ ' MB.' %}
+      {% include "partials/dropzone.html" %}
+      {% set pf_id='password' %}{% set pf_name='password' %}{% set pf_label='Encryption password' %}{% set pf_autocomplete='off' %}{% set pf_meter=false %}{% set pf_generate=false %}
+      {% include "partials/password_field.html" %}
+      <div class="progress" id="progress" hidden><span></span></div>
+      <button class="btn btn-primary" type="submit" id="submit-btn">Decrypt and download</button>
+    </form>
+  </section>
+  <aside class="panel side-note">
+    <h2>How decryption is checked</h2>
+    <p>Every chunk carries an authentication tag. A wrong password, a changed byte or a cut-off file all fail the check, and nothing is released.</p>
+    <p>The original file name is restored from inside the encrypted data. The decrypted copy is sent to you and not stored on the server.</p>
+  </aside>
+</div>
+{% endblock %}

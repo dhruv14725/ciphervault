@@ -1,0 +1,23 @@
+{% extends "app_base.html" %}
+{% block title %}Activity{% endblock %}
+{% block page %}activity{% endblock %}
+{% block heading %}Activity log{% endblock %}
+{% block content %}
+<section class="panel">
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>When</th><th>Action</th><th>Detail</th><th>IP address</th></tr></thead>
+    <tbody>
+    {% for a in rows %}
+      <tr><td><time data-time="{{ a.created_at }}">{{ a.created_at }}</time></td>
+          <td>{{ a.action.replace('_',' ')|capitalize }}</td><td>{{ a.detail }}</td><td>{{ a.ip_address }}</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+  <nav class="pager" aria-label="Pages">
+    {% if page > 1 %}<a class="btn btn-quiet btn-sm" href="{{ url_for('pages.activity', page=page-1) }}">Previous</a>{% endif %}
+    <span>Page {{ page }} of {{ pages }}</span>
+    {% if page < pages %}<a class="btn btn-quiet btn-sm" href="{{ url_for('pages.activity', page=page+1) }}">Next</a>{% endif %}
+  </nav>
+  {% else %}<p class="empty">No activity recorded yet.</p>{% endif %}
+</section>
+{% endblock %}

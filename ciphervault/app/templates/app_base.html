@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="shell">
+  <header class="topbar">
+    <button class="icon-btn" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="{{ url_for('pages.dashboard') }}">{% include "partials/logo.html" %}<span>CipherVault</span></a>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand brand-side" href="{{ url_for('pages.dashboard') }}">{% include "partials/logo.html" %}<span>CipherVault</span></a>
+    <nav aria-label="App">
+      {% set links = [('pages.dashboard','Dashboard'),('pages.encrypt_page','Encrypt'),('pages.decrypt_page','Decrypt'),('pages.vault','Vault'),('pages.activity','Activity'),('pages.profile','Account')] %}
+      {% for ep, label in links %}
+        <a href="{{ url_for(ep) }}" class="{{ 'active' if request.endpoint == ep }}" {% if request.endpoint == ep %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+      {% if g.user.role == 'admin' %}
+        <a href="{{ url_for('pages.admin') }}" class="{{ 'active' if request.endpoint == 'pages.admin' }}">Administration</a>
+      {% endif %}
+    </nav>
+    <div class="side-user">
+      <div class="who"><strong>{{ g.user.name }}</strong><span>{{ g.user.email }}</span></div>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-side btn-sm" type="submit">Sign out</button>
+      </form>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="content" id="main">
+    <h1 class="page-title">{% block heading %}{% endblock %}</h1>
+    {% include "partials/flash.html" %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

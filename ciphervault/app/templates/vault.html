@@ -1,0 +1,53 @@
+{% extends "app_base.html" %}
+{% block title %}Vault{% endblock %}
+{% block page %}vault{% endblock %}
+{% block heading %}Your vault{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <input type="search" id="search" placeholder="Search by name or label" aria-label="Search files">
+  <select id="sort" aria-label="Sort files">
+    <option value="newest">Newest first</option>
+    <option value="oldest">Oldest first</option>
+    <option value="name">Name</option>
+    <option value="size">Largest</option>
+  </select>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('pages.encrypt_page') }}">Encrypt new file</a>
+</div>
+<div id="file-list" class="file-list" aria-live="polite"><p class="empty">Loading your files…</p></div>
+<nav class="pager" id="pager" aria-label="Pages" hidden>
+  <button class="btn btn-quiet btn-sm" id="prev">Previous</button>
+  <span id="page-info"></span>
+  <button class="btn btn-quiet btn-sm" id="next">Next</button>
+</nav>
+
+<dialog id="dlg-decrypt">
+  <form method="dialog" id="decrypt-dialog-form" novalidate>
+    <h2>Decrypt <span id="dd-name"></span></h2>
+    <div class="field"><label for="dd-password">Encryption password</label>
+      <input type="password" id="dd-password" autocomplete="off" required>
+      <p class="field-error" id="dd-error" hidden></p></div>
+    <div class="dialog-actions"><button class="btn btn-quiet" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn btn-primary" id="dd-go" value="go">Decrypt and download</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-label">
+  <form method="dialog" id="label-dialog-form" novalidate>
+    <h2>Edit label</h2>
+    <div class="field"><label for="dl-input">Label</label>
+      <input type="text" id="dl-input" maxlength="100">
+      <p class="field-error" id="dl-error" hidden></p></div>
+    <div class="dialog-actions"><button class="btn btn-quiet" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn btn-primary" id="dl-go" value="go">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-delete">
+  <form method="dialog">
+    <h2>Delete this file?</h2>
+    <p><strong id="dx-name"></strong> will be removed from the vault permanently. This cannot be undone.</p>
+    <div class="dialog-actions"><button class="btn btn-quiet" value="cancel">Cancel</button>
+      <button class="btn btn-danger" id="dx-go" value="go">Delete</button></div>
+  </form>
+</dialog>
+{% endblock %}

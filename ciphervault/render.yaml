@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: ciphervault
+    runtime: python
+    plan: starter            # a persistent disk requires a paid instance
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --workers 2 --threads 4 --timeout 120
+    healthCheckPath: /health
+    disk:
+      name: vault-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: TRUSTED_PROXIES
+        value: "1"
+      - key: DATABASE_PATH
+        value: /var/data/ciphervault.db
+      - key: STORAGE_DIR
+        value: /var/data/vault
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
